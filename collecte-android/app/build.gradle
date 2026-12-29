@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+def tokenFile = rootProject.file('collecte_token.txt')
+def collecteToken = tokenFile.exists() ? tokenFile.text.trim() : ""
+
+android {
+    namespace 'com.sfs.gloriacollecte'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.sfs.gloriacollecte'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "COLLECTE_TOKEN", "\"${collecteToken}\""
+        buildConfigField "String", "SB_URL", "\"https://zawxrmygnkedkhrpnwwf.supabase.co\""
+        buildConfigField "String", "SB_KEY", "\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inphd3hybXlnbmtlZGtocnBud3dmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NzQzNzcsImV4cCI6MjEwODM1MDM3N30.iIIQU5NJFT4U7svmln4Y1j953tphGGlmiq5o_YNtxMI\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+}
